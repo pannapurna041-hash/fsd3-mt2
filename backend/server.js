@@ -2,6 +2,7 @@ import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
+import itemRoutes from "./routes/item.routes.js";
 
 dotenv.config();
 
@@ -17,6 +18,8 @@ app.use(express.json());
 app.get("/", (_req, res) => {
   res.json({ message: "Campus Lost and Found API is running" });
 });
+
+app.use("/api/items", itemRoutes);
 
 const PORT = process.env.PORT || 5000;
 
